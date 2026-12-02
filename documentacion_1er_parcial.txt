@@ -1,0 +1,138 @@
+================================================================================
+DOCUMENTACION DEL PROYECTO - 1.ER PARCIAL
+Proyecto: COBRY Sport (Tienda en Linea)
+Componentes: App Movil (appcliente) + Panel Web (appadministrador)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+3.4 API REST (Solo tabla de servicios que necesita cada pantalla - 1.er parcial)
+--------------------------------------------------------------------------------
+Nota: En el 1.er parcial solo se detalla el servicio que necesita cada pantalla
+(sin endpoints ni formato JSON todavia, ya que eso corresponde al 2.o parcial).
+
++-------------------------------+----------------------------------------------+
+| Pantalla                      | Servicio que necesita                        |
++-------------------------------+----------------------------------------------+
+| App Movil - Inicio / Catalogo | Obtener la lista de productos disponibles,   |
+| (HomeScreen)                  | filtrar por categoria (Carrera,              |
+|                               | Entrenamiento, Diario) y buscar por nombre   |
+|                               | o marca.                                     |
++-------------------------------+----------------------------------------------+
+| App Movil - Detalle del       | Obtener la informacion completa del          |
+| producto (DetalleScreenV2)    | producto seleccionado (precio, descripcion,  |
+|                               | calificacion, resenas, tallas, colores y     |
+|                               | disponibilidad/stock).                       |
++-------------------------------+----------------------------------------------+
+| App Movil - Carrito           | Validar codigo promocional y registrar el    |
+| (CarritoScreen)               | pedido con los productos, tallas, colores,   |
+|                               | cantidades y total calculado al finalizar    |
+|                               | la compra.                                   |
++-------------------------------+----------------------------------------------+
+| App Movil - Guardados         | Obtener y actualizar la lista de productos   |
+| (Tab Guardados)               | marcados como favoritos por el usuario.      |
++-------------------------------+----------------------------------------------+
+| Panel Web - Administrador     | Iniciar sesion de administrador, listar,     |
+| (appadministrador)            | crear, editar y eliminar productos del       |
+|                               | catalogo, y consultar el estado de pedidos.  |
++-------------------------------+----------------------------------------------+
+
+
+--------------------------------------------------------------------------------
+3.5 DISENO DE INTERFAZ (Guia de estilo, mapa de navegacion y prototipos)
+--------------------------------------------------------------------------------
+
+1) GUIA DE ESTILO (basada en appcliente - COBRY Sport)
+   - Paleta de colores:
+     * Color de fondo general (Scaffold): #F9FAFB (gris muy claro)
+     * Color de fondo en Carrito:          #F5F5F5
+     * Color de tarjetas y AppBar:         #FFFFFF (blanco)
+     * Color primario / texto principal:   #111827 / #000000 (negro)
+     * Color de acento (botones CTA,       #CBEF6F (verde lima)
+       banner de envio y badges):
+     * Color de texto secundario:          #6B7280 / Gris (Colors.grey)
+     * Color de bordes sutiles:            #D1D5DB / #E5E7EB
+     * Color de etiqueta de descuento:     Rosa oscuro (Colors.pink.shade700)
+   - Tipografia:
+     * Familia: Sans-serif (Material 3 por defecto)
+     * Titulares principales ("Tu ritmo. Tu lugar.", "Buenas decisiones por delante."):
+       26-34 px, FontWeight.w900, interlineado compacto (1.1)
+     * Titulos de seccion: 16-20 px, FontWeight.bold / FontWeight.w800
+     * Cuerpo y descripciones: 13-14 px
+     * Subtitulos / etiquetas numeradas ("01 / ...", "02 / ...", "03 / ..."):
+       11 px en mayusculas
+   - Estilo de componentes:
+     * Tarjetas de producto con bordes redondeados (12 px) y sombra ligera
+     * Botones principales rectangulares con bordes redondeados (8 px)
+     * Chips de filtro tipo pildora (20 px) con icono de check cuando estan activos
+     * Barra de navegacion inferior fija con 4 pestanas:
+       Tienda, Explorar, Guardados y Cuenta
+
+2) MAPA DE NAVEGACION
+
+   A) App Movil (appcliente):
+      [Inicio / Tienda (HomeScreen)]
+         |-- Barra inferior:
+         |      |-- Tienda (Catalogo principal, buscador, hero banner, filtros)
+         |      |-- Explorar
+         |      |-- Guardados (Favoritos)
+         |      |-- Cuenta
+         |-- Al tocar un producto:
+         |      -> [Detalle del producto (DetalleScreenV2)]
+         |            |-- Seleccionar color y talla (UK 5-9)
+         |            |-- Seleccionar cantidad
+         |            |-- Agregar al carrito -> actualiza contador global
+         |            |-- Icono bolsa / "Ver carrito" -> [Carrito (CarritoScreen)]
+         |-- Al tocar el icono de bolsa en el AppBar:
+                -> [Carrito (CarritoScreen)]
+                      |-- Ajustar cantidades / eliminar productos
+                      |-- Ingresar codigo promocional
+                      |-- Ver resumen (Subtotal, Envio gratis, Impuesto 8%, Total)
+                      |-- Boton "Finalizar compra" -> Confirmacion (SnackBar)
+
+   B) Panel Web (appadministrador):
+      [Inicio / Dashboard Admin]
+         |-- [Gestion de Productos] (Listar, Crear, Editar, Eliminar)
+         |-- [Gestion de Pedidos]   (Ver pedidos realizados y actualizar estado)
+      (Nota: appadministrador actualmente cuenta con la plantilla base en
+       lib/main.dart pendiente de implementar sus pantallas).
+
+3) PROTOTIPOS
+   - App Movil: Prototipo basado en el diseno COBRY Sport (3 pantallas
+     principales: Inicio, Detalle del producto y Carrito; sin seccion de
+     noticias por ahora).
+     * Enlace / capturas de Figma o emulador: [PEGA_AQUI_TU_ENLACE_O_CAPTURAS]
+   - Panel Web: Prototipo del panel administrativo (appadministrador).
+     * Enlace / capturas de Figma: [PEGA_AQUI_TU_ENLACE_O_CAPTURAS]
+
+
+--------------------------------------------------------------------------------
+3.6 DISENO DE COMPONENTES (Estructura de los proyectos y enlace a GitHub)
+--------------------------------------------------------------------------------
+
+1) ESTRUCTURA ACTUAL DE LOS PROYECTOS
+
+   A) App Movil (TiendaenLinea/appcliente/):
+      lib/
+      |-- main.dart                       (Punto de entrada, tema e inyeccion de CarritoModel)
+      |-- producto.dart                   (Clase modelo Producto)
+      |-- catalogo.dart                   (Lista local productosSportDelivery)
+      |-- detalle_screen.dart             (Pantalla de detalle inicial)
+      |-- models/
+      |   |-- carrito_model.dart          (ItemCarrito y CarritoModel con ChangeNotifier)
+      |-- screens/
+          |-- home_screen.dart            (Pantalla Inicio / Tienda + barra inferior)
+          |-- detalle_screen_v2.dart      (Pantalla Detalle del producto COBRY Sport)
+          |-- carrito_screen.dart         (Pantalla Tu carrito y resumen de compra)
+      test/
+      |-- widget_test.dart                (Prueba basica de la pantalla principal)
+
+   B) Panel Web (TiendaenLinea/appadministrador/):
+      lib/
+      |-- main.dart                       (Plantilla base Flutter Web/Android)
+      (Pendiente agregar carpetas models/, screens/ y services/ para el panel).
+
+2) ENLACE AL REPOSITORIO DE GITHUB
+   - Repositorio: [PEGA_AQUI_TU_ENLACE_DE_GITHUB]
+     (Nota: actualmente la carpeta c:\DEV\proyecto no esta inicializada con git).
+================================================================================
